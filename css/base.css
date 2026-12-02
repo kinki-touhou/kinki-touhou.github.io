@@ -1,0 +1,125 @@
+@charset "UTF-8";
+/* =========================================================
+   base.css
+   テーマ変数・リセット・和紙背景・基本タイポグラフィ
+   ========================================================= */
+
+:root {
+    /* 上海アリス幻樂団オマージュ 和モダンカラーパレット */
+    --color-primary: #2f4f3c;            /* 深緑（基調色） */
+    --color-primary-dark: #1b2f23;       /* 濃緑（サイドバー・引き締め） */
+    --color-primary-deeper: #132219;     /* 深森（フッター・強調枠） */
+    --color-primary-light: #436b54;      /* 苔色（ホバー） */
+    --color-accent: #5e998d;             /* 竹色・青緑（装飾線・アイコン） */
+    --color-accent-pale: #ebf3ee;        /* 薄竹（見出し・ラベル背景） */
+    --color-vermilion: #a83232;          /* 朱色（印章・現在地・強調） */
+    --color-vermilion-dark: #862323;     /* 深朱 */
+    --color-gold: #b8964c;               /* 渋金（二重線・細装飾） */
+
+    /* 背景・サーフェス（弾幕背景がうっすら透ける半透明和紙パネル） */
+    --color-bg-paper: rgba(252, 253, 249, 0.88);
+    --color-bg-paper-strong: rgba(252, 253, 249, 0.95);
+    --color-bg-card: rgba(255, 255, 255, 0.94);
+    --color-bg-subtle: rgba(242, 247, 243, 0.92);
+
+    /* テキスト・ボーダー */
+    --color-text-main: #202823;
+    --color-text-muted: #506056;
+    --color-text-inverse: #f4f7f5;
+    --color-text-sidebar-muted: #a6bdb0;
+    --color-border: #8aa394;
+    --color-border-light: #cddbd2;
+
+    /* フォント */
+    --font-serif: "Shippori Mincho", "Noto Serif JP", "Yu Mincho", "YuMincho", serif;
+    --font-sans: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+
+    /* レイアウト寸法 */
+    --sidebar-width: 272px;
+    --content-max-width: 1040px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-soft: 0 6px 22px rgba(20, 38, 28, 0.08);
+    --shadow-hover: 0 12px 28px rgba(20, 38, 28, 0.16);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--color-text-main);
+    line-height: 1.78;
+    background-color: #f3f6f1;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.78) 0%,
+            rgba(246, 250, 245, 0.72) 55%,
+            rgba(240, 246, 240, 0.80) 100%
+        ),
+        url("./../img/japanese-paper.jpg");
+    background-repeat: repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 基本タイポグラフィ */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-primary-dark);
+    margin-top: 0;
+    line-height: 1.42;
+}
+
+p {
+    margin: 0 0 1em 0;
+    font-size: 0.95rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+a:hover {
+    color: var(--color-vermilion);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+/* 初回訪問時フェードイン */
+@keyframes pageFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.first-visit .l-main-area {
+    animation: pageFadeIn 0.95s ease-out;
+}

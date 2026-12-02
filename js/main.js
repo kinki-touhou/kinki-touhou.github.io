@@ -1,27 +1,61 @@
-/* =========================================
-   メインJavaScript (main.js)
-   ========================================= */
+/**
+ * main.js
+ * 東方永萃地 2026年度版（案A：左固定サイドバー＋右メイン型）
+ * オブジェクト指向アプリケーション構成
+ */
 
-// ▼▼▼ 1. ページ読み込み完了時の処理まとめ ▼▼▼
-window.addEventListener('load', function() {
-    console.log("ページ読み込み完了");
-    
-    // 各機能の起動
-    loadScreen();      // ローディング画面
-    countDownKouroumu(); // カウントダウン
-    loadTexts();       // テキスト読み込み
-    generateCards();   // 作品カード自動生成
-});
+/**
+ * 1. ローディング画面制御クラス
+ */
+class LoadingScreen {
+    constructor(elementId = "loading", delayMs = 650) {
+        this.element = document.getElementById(elementId);
+        this.delayMs = delayMs;
+    }
 
+    hide() {
+        if (!this.element) return;
+        window.setTimeout(() => {
+            this.element.classList.add("loaded");
+        }, this.delayMs);
+    }
+}
 
-// ▼▼▼ 2. ローディング画面 ▼▼▼
-function loadScreen() {
-    const loadingScreen = document.getElementById('loading');
-    if (loadingScreen) {
-        // 0.8秒後にクラスを追加してフェードアウト
-        setTimeout(function() {
-            loadingScreen.classList.add('loaded');
-        }, 800);
+/**
+ * 2. スマホ用サイドバードロワー制御クラス
+ */
+class SidebarDrawer {
+    constructor() {
+        this.sidebar = document.getElementById("sidebar");
+        this.toggleBtn = document.getElementById("sidebar-toggle");
+        this.backdrop = document.getElementById("sidebar-backdrop");
+    }
+
+    init() {
+        if (!this.sidebar || !this.toggleBtn || !this.backdrop) return;
+
+        this.toggleBtn.addEventListener("click", () => this.toggle());
+        this.backdrop.addEventListener("click", () => this.close());
+
+        this.sidebar.querySelectorAll(".l-nav__link").forEach((link) => {
+            link.addEventListener("click", () => this.close());
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") this.close();
+        });
+    }
+
+    toggle() {
+        const isOpen = this.sidebar.classList.toggle("is-open");
+        this.backdrop.classList.toggle("is-open", isOpen);
+        this.toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    close() {
+        this.sidebar.classList.remove("is-open");
+        this.backdrop.classList.remove("is-open");
+        this.toggleBtn.setAttribute("aria-expanded", "false");
     }
 }
 
@@ -45,6 +79,9 @@ function createPetal() {
 // 桜を開始
 setInterval(createPetal, 300);
 
+
+
+
 // ▼▼▼ 4. カウントダウンタイマー（1秒ごとに更新） ▼▼▼
 
 function countDownKouroumu() {
@@ -62,71 +99,81 @@ function countDownKouroumu() {
             return res.json();
         })
         .then(data => {
-            // 読み込み成功！データ(data)を持ってタイマー始動関数へ
-            startTimer(data, timerElement, dateDisplayElement);
+            startTimer(data);
         })
-        .catch(err => console.error('読み込みエラー:', err));
-}
+        .catch(err => {
+            console.error(err);
+            // エラー時はメッセージを出す
+            if(dateTextElement) dateTextElement.innerText = "（日程情報なし）";
+        });
 
-// ▼▼▼ 3. データを受け取ってタイマーを動かす関数 ▼▼▼
-function startTimer(dateList, _timerElement, _dateDisplayElement) {        
-    updateTimer(dateList, _timerElement, _dateDisplayElement)
-    setInterval(() => updateTimer(dateList, _timerElement, _dateDisplayElement), 1000);
-}
 
-function updateTimer(dateList, timerElement, dateDisplayElement) {
-    const now = new Date().getTime();
-    let targetDate = null;
-    let targetEventName = "";
-
-    // --- A. ループ処理：未来の日付を探す ---
-    for (let i = 0; i < dateList.length; i++) {
-        // JSONの日付をミリ秒に変換
-        const eventTime = new Date(dateList[i].date).getTime();
+    // 3. 計算ロジック
+    function startTimer(dateList) {
         
-        // 「現在時刻」より「イベント時刻」の方が未来なら、それが次回の予定！
-        if (eventTime > now) {
-            targetDate = eventTime;
-            targetEventName = dateList[i].event; // イベント名もとっておく
+        function updateTimer() {
+            const now = new Date().getTime();
+            let targetDate = null;
 
-            // ついでに画面の日付文字も自動更新する
-            if (dateDisplayElement) {
-                const d = new Date(dateList[i].date);
-                const dateString = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
-                dateDisplayElement.innerText = `（${dateString} 開催予定）`;
+            // リストから未来の日付を探す
+            for (let i = 0; i < dateList.length; i++) {
+                const eventTime = new Date(dateList[i].date).getTime();
+                
+                if (eventTime > now) {
+                    targetDate = eventTime;
+
+                    // ▼▼▼ ここで日付を更新します！ ▼▼▼
+                    if (dateTextElement) {
+                        // JSONの日付文字列を「日付データ」に変換
+                        const d = new Date(dateList[i].date);
+                        
+                        // 年・月・日を取り出す（月は0から始まるので+1する）
+                        const year = d.getFullYear();
+                        const month = d.getMonth() + 1;
+                        const date = d.getDate();
+
+                        // 画面の文字を書き換える
+                        // 例：「（2026年10月11日 開催予定）」
+                        dateTextElement.innerText = `（${year}年${month}月${date}日 開催予定）`;
+                    }
+                    // ▲▲▲ 更新完了 ▲▲▲
+
+                    break; // 見つかったのでループ終了
+                }
             }
-            
-            // 見つかったのでループ終了
-            break;
+
+            // 予定がない場合
+            if (!targetDate) {
+                timerElement.innerText = "次回の日程は調整中です";
+                if (dateTextElement) dateTextElement.innerText = "（日程未定）";
+                return;
+            }
+
+            // カウントダウン計算
+            const gap = targetDate - now;
+            const second = 1000;
+            const minute = second * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+
+            const textDay = Math.floor(gap / day);
+            const textHour = Math.floor((gap % day) / hour);
+
+            if (gap > 0) {
+                const elDays = document.getElementById("days");
+                const elHours = document.getElementById("hours");
+                if(elDays) elDays.innerText = textDay;
+                if(elHours) elHours.innerText = textHour;
+            } else {
+                timerElement.innerText = "開催当日！";
+                if(dateTextElement) dateTextElement.innerText = "（本日開催！）";
+            }
         }
-    }
 
-    // --- B. 未来の予定がなかった場合 ---
-    if (!targetDate) {
-        timerElement.innerText = "次回の日程は調整中です";
-        if(dateDisplayElement) dateDisplayElement.innerText = "（日程未定）";
-        return;
-    }
-    // --- C. カウントダウン計算 ---
-    const gap = targetDate - now;
-    const second = 1000;
-    const minute = second * 60;
-    const hour = minute * 60;
-    const day = hour * 24;
-
-    const textDay = Math.floor(gap / day);
-    const textHour = Math.floor((gap % day) / hour);
-
-    if (gap > 0) {
-        const elDays = document.getElementById("days");
-        const elHours = document.getElementById("hours");
-        if(elDays) elDays.innerText = textDay;
-        if(elHours) elHours.innerText = textHour;
-    } else {
-        timerElement.innerText = "開催当日！";
+        updateTimer();
+        setInterval(updateTimer, 1000);
     }
 }
-
 // ▼▼▼ 5. テキスト自動読み込み機能 (fetch) ▼▼▼
 function loadTexts() {
     const targets = document.querySelectorAll('.text-loader');
@@ -171,135 +218,284 @@ if (document.querySelector('.swiper-container')) {
     });
 }
 
-// ▼▼▼ 7.JSONから作品カードを生成する機能 ▼▼▼
-function generateCards() {
-    const container = document.getElementById('gallery-list');
-    
-    // Outputページじゃないなら何もしない
-    if (!container) return;
+/**
+ * 8. 画像拡大モーダル（前後送り・キーボード操作対応ライトボックス）
+ */
+class ImageModal {
+    constructor() {
+        this.modal = document.getElementById("image-modal");
+        this.modalImg = document.getElementById("modal-img");
+        this.caption = document.getElementById("caption");
+        this.closeBtn = document.querySelector(".p-modal__close");
+        this.prevBtn = document.getElementById("modal-prev");
+        this.nextBtn = document.getElementById("modal-next");
 
-    fetch('./json/works.json')
-        .then(response => {
-            if (!response.ok) throw new Error('JSON not found');
-            return response.json();
-        })
-        .then(data => {
-            // データからカードを作る
-            data.forEach(item => {
-                
-                // 1. 画像がある時だけ画像タグを作る（既存）
-                let imageHTML = '';
-                if (item.image && item.image !== "") {
-                    imageHTML = `<div class="card-image"><img src="${item.image}" loading="lazy"></div>`;
-                }
+        this.items = [];
+        this.currentIndex = 0;
+    }
 
-                // 2. リンクがある時だけリンクタグを作る（既存）
-                let linkHTML = '';
-                if (item.link && item.link !== "") {
-                    linkHTML = `<a href="${item.link}" class="read-more" target="_blank">詳細/読む</a>`;
-                }
+    init() {
+        if (!this.modal || !this.modalImg) return;
 
-                //3. バッジがある時だけバッジタグを作る
-                let badgeHTML = ''; // 最初は空っぽにしておく
-                
-                // もし badge に文字が入っていたら...
-                if (item.badge && item.badge !== "") {
-                    // HTMLを作る
-                    badgeHTML = `<div class="badge ${item.category}">${item.badge}</div>`;
-                }
-
-                //4. 音声・動画プレイヤーの生成
-                let mediaHTML = '';
-
-                // 音声ファイルがある場合
-                if (item.audio && item.audio !== "") {
-                    // <audio controls src="..."> を作る
-                    mediaHTML = `<audio controls src="${item.audio}" class="media-player"></audio>`;
-                }
-                // 動画ファイルがある場合
-                else if (item.video && item.video !== "") {
-                    // <video controls src="..."> を作る
-                    mediaHTML = `<video controls src="${item.video}" class="media-player"></video>`;
-                }
-
-
-                // 5. HTMLを組み立てる
-                const cardHTML = `
-                    <div class="card gallery-item" data-category="${item.category}">
-                        ${imageHTML}
-                        <div class="card-text">
-                            <h3>${item.title}</h3>
-                            <p class="${item.category === 'novel' ? 'novel-preview' : ''}">${item.text}</p>
-                            
-                            ${mediaHTML}
-                            
-                            ${linkHTML}
-                        </div>
-                        ${badgeHTML}
-                    </div>
-                `;
-
-                container.insertAdjacentHTML('beforeend', cardHTML);
+        if (this.closeBtn) {
+            this.closeBtn.addEventListener("click", () => this.close());
+        }
+        if (this.prevBtn) {
+            this.prevBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.step(-1);
             });
+        }
+        if (this.nextBtn) {
+            this.nextBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                this.step(1);
+            });
+        }
 
-            if (typeof initCategoryFilter === "function") {
-                initCategoryFilter();
+        this.modal.addEventListener("click", (e) => {
+            if (e.target === this.modal) {
+                this.close();
             }
-        })
-        .catch(error => console.error('カード生成エラー:', error));
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (!this.modal.classList.contains("is-open")) return;
+            if (e.key === "Escape") this.close();
+            if (e.key === "ArrowLeft") this.step(-1);
+            if (e.key === "ArrowRight") this.step(1);
+        });
+    }
+
+    openList(items, startIndex = 0) {
+        if (!this.modal || !this.modalImg || !items.length) return;
+        this.items = items;
+        this.currentIndex = startIndex;
+        this.renderCurrent();
+        this.modal.classList.add("is-open");
+    }
+
+    step(delta) {
+        if (this.items.length <= 1) return;
+        this.currentIndex = (this.currentIndex + delta + this.items.length) % this.items.length;
+        this.renderCurrent();
+    }
+
+    renderCurrent() {
+        const current = this.items[this.currentIndex];
+        if (!current) return;
+
+        this.modalImg.src = current.src;
+        this.modalImg.alt = current.title;
+
+        if (this.caption) {
+            const countText = this.items.length > 1
+                ? ` （${this.currentIndex + 1} / ${this.items.length}）`
+                : "";
+            this.caption.innerText = `${current.title}${countText}`;
+        }
+
+        const showNav = this.items.length > 1 ? "flex" : "none";
+        if (this.prevBtn) this.prevBtn.style.display = showNav;
+        if (this.nextBtn) this.nextBtn.style.display = showNav;
+    }
+
+    close() {
+        if (!this.modal) return;
+        this.modal.classList.remove("is-open");
+    }
 }
 
+/**
+ * 9. 作品ギャラリー管理クラス（全24作品保護・件数バッジ・音声排他再生・ライトボックス連携）
+ */
+class GalleryManager {
+    constructor(options = {}) {
+        this.container = document.getElementById(options.containerId || "gallery-list");
+        this.filterButtons = document.querySelectorAll(options.filterSelector || ".filter-btn");
+        this.jsonPath = options.jsonPath || "./json/works.json";
+        this.modal = options.modal || null;
+    }
 
-// ▼▼▼ 画像拡大（ライトボックス）機能：デバッグ版 ▼▼▼
+    init() {
+        if (!this.container) return;
+        this.bindEvents();
+        this.loadWorks();
+    }
 
-// ページが完全に読み込まれてから準備する
-window.addEventListener('load', function() {
-    
-    // 1. 要素を見つける
-    const modal = document.getElementById("image-modal");
-    const modalImg = document.getElementById("modal-img");
-    const closeBtn = document.querySelector(".close-btn");
-    const galleryContainer = document.getElementById('gallery-list');
+    bindEvents() {
+        this.container.addEventListener("click", (e) => {
+            if (e.target.tagName !== "IMG" || !this.modal) return;
 
-    // コンソールに状況を表示（F12で確認できます）
-    console.log("拡大機能の準備:", {
-        modal: modal ? "OK" : "見つかりません (HTMLを確認!)",
-        gallery: galleryContainer ? "OK" : "見つかりません (IDを確認!)"
-    });
+            const visibleImages = Array.from(
+                this.container.querySelectorAll(".p-gallery__item:not(.is-hidden) .c-card__media img")
+            );
+            const clickedIndex = visibleImages.indexOf(e.target);
+            if (clickedIndex === -1) return;
 
-    // 2. ギャラリーがある時だけ監視を開始
-    if (galleryContainer) {
-        galleryContainer.addEventListener('click', function(e) {
-            
-            // クリックされたものが何かコンソールに出す
-            console.log("クリックされたもの:", e.target.tagName);
+            const list = visibleImages.map((img) => {
+                const card = img.closest(".p-gallery__item");
+                const titleEl = card ? card.querySelector(".c-card__title") : null;
+                return {
+                    src: img.src,
+                    title: titleEl ? titleEl.innerText : img.alt || ""
+                };
+            });
 
-            // クリックされたのが「画像(IMG)」だったら実行
-            if (e.target.tagName === 'IMG') {
-                
-                // モダールを表示
-                if (modal) {
-                    modal.style.display = "block";
-                    modalImg.src = e.target.src; // 画像URLをコピー
-                    console.log("画像を拡大しました");
-                } else {
-                    console.error("エラー: #image-modal がHTMLにありません");
+            this.modal.openList(list, clickedIndex);
+        });
+
+        this.container.addEventListener("play", (e) => {
+            if (e.target.tagName !== "AUDIO") return;
+            this.container.querySelectorAll("audio").forEach((audio) => {
+                if (audio !== e.target && !audio.paused) {
+                    audio.pause();
                 }
+            });
+            const card = e.target.closest(".p-gallery__item");
+            if (card) card.classList.add("is-playing");
+        }, true);
+
+        const clearPlaying = (e) => {
+            if (e.target.tagName !== "AUDIO") return;
+            const card = e.target.closest(".p-gallery__item");
+            if (card) card.classList.remove("is-playing");
+        };
+        this.container.addEventListener("pause", clearPlaying, true);
+        this.container.addEventListener("ended", clearPlaying, true);
+
+        this.filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                this.filterButtons.forEach((b) => b.classList.remove("is-active"));
+                btn.classList.add("is-active");
+                this.filterBy(btn.getAttribute("data-filter"));
+            });
+        });
+    }
+
+    loadWorks() {
+        fetch(this.jsonPath)
+            .then((response) => {
+                if (!response.ok) throw new Error("works.json の読み込みに失敗しました");
+                return response.json();
+            })
+            .then((works) => {
+                this.render(works);
+                this.updateFilterCounts(works);
+            })
+            .catch((error) => {
+                console.error("カード生成エラー:", error);
+            });
+    }
+
+    updateFilterCounts(works) {
+        const counts = { all: works.length };
+        works.forEach((item) => {
+            counts[item.category] = (counts[item.category] || 0) + 1;
+        });
+
+        this.filterButtons.forEach((btn) => {
+            const key = btn.getAttribute("data-filter");
+            const countSpan = btn.querySelector(".c-btn__count");
+            if (countSpan) {
+                countSpan.innerText = String(counts[key] || 0);
             }
         });
     }
 
-    // 3. 閉じる処理
-    if (closeBtn) {
-        closeBtn.onclick = function() {
-            modal.style.display = "none";
-        }
-    }
-    if (modal) {
-        modal.onclick = function(e) {
-            if (e.target !== modalImg) {
-                modal.style.display = "none";
+    render(works) {
+        const fragment = document.createDocumentFragment();
+
+        works.forEach((item) => {
+            const card = document.createElement("article");
+            const hasImage = Boolean(item.image && item.image !== "");
+            card.className = `c-card p-gallery__item${hasImage ? " has-image" : ""}`;
+            card.setAttribute("data-category", item.category);
+
+            const imageHTML = hasImage
+                ? `<div class="c-card__media"><img src="${item.image}" alt="${item.title}" loading="lazy"></div>`
+                : "";
+
+            const badgeHTML = item.badge
+                ? `<span class="c-badge c-badge--${item.category}">${item.badge}</span>`
+                : "";
+
+            let mediaHTML = "";
+            if (item.audio) {
+                mediaHTML = `<audio controls preload="none" src="${item.audio}" class="p-gallery__media-player"></audio>`;
+            } else if (item.video) {
+                mediaHTML = `<video controls preload="metadata" src="${item.video}" class="p-gallery__media-player"></video>`;
             }
-        }
+
+            const linkHTML = item.link
+                ? `<a href="${item.link}" class="p-gallery__read-more" target="_blank" rel="noopener noreferrer">詳細 / 読む &raquo;</a>`
+                : "";
+
+            const textClass = item.category === "novel"
+                ? "c-card__text p-gallery__novel-preview"
+                : "c-card__text";
+
+            card.innerHTML = `
+                ${imageHTML}
+                <div class="c-card__body">
+                    <h3 class="c-card__title">${item.title}</h3>
+                    <p class="${textClass}">${item.text || ""}</p>
+                    ${mediaHTML}
+                    ${linkHTML}
+                </div>
+                ${badgeHTML}
+            `;
+
+            fragment.appendChild(card);
+        });
+
+        this.container.appendChild(fragment);
     }
+
+    filterBy(category) {
+        const items = this.container.querySelectorAll(".p-gallery__item");
+        items.forEach((item) => {
+            item.classList.remove("is-visible", "is-hidden");
+            const itemCat = item.getAttribute("data-category");
+            if (category === "all" || itemCat === category) {
+                item.classList.add("is-visible");
+            } else {
+                item.classList.add("is-hidden");
+            }
+        });
+    }
+}
+
+/**
+ * 10. アプリケーション統合起動クラス
+ */
+class EisuichiApp {
+    constructor() {
+        this.loading = new LoadingScreen("loading", 650);
+        this.drawer = new SidebarDrawer();
+        this.scrollReveal = new ScrollReveal(".js-reveal");
+        this.scrollToTop = new ScrollToTop("back-to-top", 280);
+        this.textLoader = new TextLoader(".text-loader");
+        this.countdown = new CountdownTimer();
+        this.slider = new SliderController(".swiper-container");
+        this.imageModal = new ImageModal();
+        this.gallery = new GalleryManager({ modal: this.imageModal });
+    }
+
+    boot() {
+        this.drawer.init();
+        this.scrollReveal.init();
+        this.scrollToTop.init();
+        this.textLoader.loadAll();
+        this.countdown.init();
+        this.slider.init();
+        this.imageModal.init();
+        this.gallery.init();
+        this.loading.hide();
+    }
+}
+
+window.addEventListener("load", () => {
+    const app = new EisuichiApp();
+    app.boot();
 });
