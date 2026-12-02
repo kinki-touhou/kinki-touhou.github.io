@@ -19,6 +19,16 @@
 
     <link rel="icon" href="./favicon.ico?v=2">
     <link rel="apple-touch-icon" href="./favicon.ico">
+
+    <!-- SNS共有用メタタグ（OGP統一設定） -->
+    <meta property="og:title" content="About Us | 東方永萃地 - 近畿大学非公認東方サークル">
+    <meta property="og:description" content="近畿大学で活動する東方Projectサークル「東方永萃地」の活動概要やよくある質問（Q&A）をご案内しています。">
+    <meta property="og:url" content="https://kinki-touhou.github.io/about.html">
+    <meta property="og:image" content="https://kinki-touhou.github.io/img/eisuichi_header.jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="東方永萃地">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="近畿大学で活動する東方Projectサークル「東方永萃地」の活動概要、活動頻度、よくある質問（Q&A）を掲載しています。">
 </head>
 
 <body>
@@ -72,14 +82,18 @@
                     </ul>
                 </nav>
 
-                <!-- 紅楼夢カウントダウンウィジェット -->
+                <!-- 紅楼夢・代表交代カウントダウンウィジェット -->
                 <div class="l-sidebar__widget">
-                    <p class="l-sidebar__widget-title">次回イベント</p>
+                    <p class="l-sidebar__widget-title">次回 紅楼夢・代表交代まで</p>
                     <p class="c-countdown-mini__event" id="event-name">東方紅楼夢 まで</p>
                     <div class="c-countdown-mini__digits" id="timer">
                         <span id="days">--</span>日 <span id="hours">--</span>時間
                     </div>
                     <p class="c-countdown-mini__date" id="event-date">日程読み込み中...</p>
+                    <p class="c-countdown-mini__note">※紅楼夢の翌日にサークル代表が交代します</p>
+                    <a class="c-countdown-mini__link" href="https://koromu-toho.com" target="_blank" rel="noopener noreferrer">
+                        東方紅楼夢 公式サイト ↗
+                    </a>
                 </div>
 
                 <!-- 背景スペルカード切替スイッチ -->
@@ -163,6 +177,52 @@
                     </div>
                 </section>
 
+                <!-- よくある質問（Q&A） -->
+                <section class="c-section js-reveal">
+                    <h2 class="c-heading">
+                        <span>よくある質問</span>
+                        <span class="c-heading__en">Q &amp; A</span>
+                    </h2>
+
+                    <div class="c-accordion">
+                        <details class="c-accordion__item" open>
+                            <summary class="c-accordion__summary">
+                                <span class="c-accordion__q">Q.</span>東方Projectの原作をあまり遊んだことがなくても入れますか？
+                            </summary>
+                            <div class="c-accordion__content">
+                                <span class="c-accordion__a">A.</span>大歓迎です！原作プレイはもちろん、二次創作・イラスト・音楽・ボードゲームなど楽しみ方は自由です。
+                            </div>
+                        </details>
+
+                        <details class="c-accordion__item">
+                            <summary class="c-accordion__summary">
+                                <span class="c-accordion__q">Q.</span>兼サーや途中からの入部はできますか？
+                            </summary>
+                            <div class="c-accordion__content">
+                                <span class="c-accordion__a">A.</span>可能です。新入生だけでなく、2回生以上や年度途中からの参加も随時歓迎しています。
+                            </div>
+                        </details>
+
+                        <details class="c-accordion__item">
+                            <summary class="c-accordion__summary">
+                                <span class="c-accordion__q">Q.</span>活動は毎回参加しないといけませんか？
+                            </summary>
+                            <div class="c-accordion__content">
+                                <span class="c-accordion__a">A.</span>週に2回の活動がありますが、授業やバイトに合わせて無理のない範囲で参加できます。
+                            </div>
+                        </details>
+
+                        <details class="c-accordion__item">
+                            <summary class="c-accordion__summary">
+                                <span class="c-accordion__q">Q.</span>見学や入部を希望する場合はどうすればいいですか？
+                            </summary>
+                            <div class="c-accordion__content">
+                                <span class="c-accordion__a">A.</span>東方永萃地の公式X（<a href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg" target="_blank" rel="noopener noreferrer">@kinki_touhou</a>）のDMまでお気軽にご連絡ください。
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
             </main>
 
             <footer class="l-footer">
@@ -176,6 +236,11 @@
             </footer>
         </div>
     </div>
+
+    <!-- ページトップへ戻るボタン -->
+    <button type="button" class="c-back-to-top" id="back-to-top" aria-label="ページ最上部へ戻る">
+        ▲ 上へ
+    </button>
 
     <script src="./js/particle.js"></script>
     <script src="./js/main.js"></script>

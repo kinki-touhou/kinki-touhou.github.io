@@ -89,7 +89,33 @@ class ScrollReveal {
 }
 
 /**
- * 4. 外部テキスト自動読み込みクラス (.text-loader)
+ * 4. ページトップへ戻るボタン制御クラス
+ */
+class ScrollToTop {
+    constructor(buttonId = "back-to-top", thresholdPx = 280) {
+        this.button = document.getElementById(buttonId);
+        this.thresholdPx = thresholdPx;
+    }
+
+    init() {
+        if (!this.button) return;
+
+        const updateVisibility = () => {
+            const shouldShow = window.scrollY > this.thresholdPx;
+            this.button.classList.toggle("is-visible", shouldShow);
+        };
+
+        window.addEventListener("scroll", updateVisibility, { passive: true });
+        this.button.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        updateVisibility();
+    }
+}
+
+/**
+ * 5. 外部テキスト自動読み込みクラス (.text-loader)
  */
 class TextLoader {
     constructor(selector = ".text-loader") {
@@ -118,7 +144,7 @@ class TextLoader {
 }
 
 /**
- * 5. 東方紅楼夢 カウントダウンタイマークラス（サイドバー常駐）
+ * 6. 東方紅楼夢・代表交代 カウントダウンタイマークラス（サイドバー常駐）
  */
 class CountdownTimer {
     constructor(options = {}) {
@@ -161,7 +187,7 @@ class CountdownTimer {
             }
 
             if (!targetTime || !targetItem) {
-                if (this.eventEl) this.eventEl.innerText = "次回 紅楼夢";
+                if (this.eventEl) this.eventEl.innerText = "次回 東方紅楼夢";
                 this.timerEl.innerText = "日程調整中";
                 if (this.dateEl) this.dateEl.innerText = "（日程未定）";
                 return;
@@ -197,7 +223,7 @@ class CountdownTimer {
 }
 
 /**
- * 6. シネマティック Swiper スライドショー制御クラス
+ * 7. シネマティック Swiper スライドショー制御クラス
  */
 class SliderController {
     constructor(selector = ".swiper-container") {
@@ -232,7 +258,7 @@ class SliderController {
 }
 
 /**
- * 7. 画像拡大モーダル（前後送り・キーボード操作対応ライトボックス）
+ * 8. 画像拡大モーダル（前後送り・キーボード操作対応ライトボックス）
  */
 class ImageModal {
     constructor() {
@@ -320,7 +346,7 @@ class ImageModal {
 }
 
 /**
- * 8. 作品ギャラリー管理クラス（全24作品保護・件数バッジ・音声排他再生・ライトボックス連携）
+ * 9. 作品ギャラリー管理クラス（全24作品保護・件数バッジ・音声排他再生・ライトボックス連携）
  */
 class GalleryManager {
     constructor(options = {}) {
@@ -337,7 +363,6 @@ class GalleryManager {
     }
 
     bindEvents() {
-        // 画像クリックで表示中画像群のライトボックスを開く
         this.container.addEventListener("click", (e) => {
             if (e.target.tagName !== "IMG" || !this.modal) return;
 
@@ -359,7 +384,6 @@ class GalleryManager {
             this.modal.openList(list, clickedIndex);
         });
 
-        // 音声プレイヤーの排他再生（他曲を自動停止＋再生中カード強調）
         this.container.addEventListener("play", (e) => {
             if (e.target.tagName !== "AUDIO") return;
             this.container.querySelectorAll("audio").forEach((audio) => {
@@ -379,7 +403,6 @@ class GalleryManager {
         this.container.addEventListener("pause", clearPlaying, true);
         this.container.addEventListener("ended", clearPlaying, true);
 
-        // カテゴリ絞り込みボタン
         this.filterButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
                 this.filterButtons.forEach((b) => b.classList.remove("is-active"));
@@ -483,13 +506,14 @@ class GalleryManager {
 }
 
 /**
- * 9. アプリケーション統合起動クラス
+ * 10. アプリケーション統合起動クラス
  */
 class EisuichiApp {
     constructor() {
         this.loading = new LoadingScreen("loading", 650);
         this.drawer = new SidebarDrawer();
         this.scrollReveal = new ScrollReveal(".js-reveal");
+        this.scrollToTop = new ScrollToTop("back-to-top", 280);
         this.textLoader = new TextLoader(".text-loader");
         this.countdown = new CountdownTimer();
         this.slider = new SliderController(".swiper-container");
@@ -500,6 +524,7 @@ class EisuichiApp {
     boot() {
         this.drawer.init();
         this.scrollReveal.init();
+        this.scrollToTop.init();
         this.textLoader.loadAll();
         this.countdown.init();
         this.slider.init();

@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /* =========================================================
    components.css
-   オブジェクト指向UIコンポーネント（ヒーロー・セクション・カード・バッジ・ウィジェット）
+   オブジェクト指向UIコンポーネント（ヒーロー・セクション・カード・バッジ・ウィジェット・Q&A・トップへ戻る）
    ========================================================= */
 
 /* --- ワイドヒーローバナー (.c-hero) --- */
@@ -254,6 +254,18 @@
     border-color: var(--color-primary-dark);
 }
 
+.c-btn--primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary-dark);
+}
+
+.c-btn--primary:hover {
+    background-color: var(--color-vermilion);
+    border-color: var(--color-vermilion-dark);
+    color: #ffffff;
+}
+
 .c-btn__count {
     font-size: 0.76rem;
     padding: 1px 7px;
@@ -299,6 +311,30 @@
     margin: 6px 0 0 0;
 }
 
+.c-countdown-mini__note {
+    font-size: 0.7rem;
+    color: #cdded4;
+    line-height: 1.45;
+    margin: 6px 0 0 0;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(94, 153, 141, 0.35);
+}
+
+.c-countdown-mini__link {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--font-serif);
+    font-size: 0.74rem;
+    color: #9ed4c9;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(158, 212, 201, 0.5);
+}
+
+.c-countdown-mini__link:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
 /* --- サイドバー用スペルカード切替スイッチ (.c-spell-switch) --- */
 .c-spell-switch {
     display: grid;
@@ -330,6 +366,126 @@
     font-weight: 700;
 }
 
+/* --- 折りたたみ式 Q&A アコーディオン (.c-accordion) --- */
+.c-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.c-accordion__item {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border-light);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.c-accordion__item[open] {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 14px rgba(20, 38, 28, 0.08);
+}
+
+.c-accordion__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 15px 44px 15px 18px;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    position: relative;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.c-accordion__summary::-webkit-details-marker {
+    display: none;
+}
+
+.c-accordion__summary:hover {
+    background-color: var(--color-accent-pale);
+}
+
+.c-accordion__summary::after {
+    content: "＋";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    transition: transform 0.25s ease;
+}
+
+.c-accordion__item[open] .c-accordion__summary::after {
+    content: "－";
+    color: var(--color-vermilion);
+}
+
+.c-accordion__q {
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--color-vermilion);
+    font-weight: 700;
+}
+
+.c-accordion__content {
+    padding: 12px 18px 16px 18px;
+    border-top: 1px dashed var(--color-border-light);
+    background-color: rgba(248, 251, 248, 0.85);
+    font-size: 0.93rem;
+    line-height: 1.75;
+}
+
+.c-accordion__a {
+    display: inline-block;
+    margin-right: 8px;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* --- ページトップへ戻るボタン (.c-back-to-top) --- */
+.c-back-to-top {
+    position: fixed;
+    right: 22px;
+    bottom: 24px;
+    z-index: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 15px;
+    font-family: var(--font-serif);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    background-color: rgba(27, 47, 35, 0.92);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 14px rgba(10, 22, 15, 0.28);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease, background-color 0.22s ease;
+}
+
+.c-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.c-back-to-top:hover {
+    background-color: var(--color-vermilion);
+    border-color: var(--color-gold);
+}
+
 /* --- スクロール出現アニメーション (.js-reveal) --- */
 .js-reveal-ready .js-reveal {
     opacity: 0;
@@ -355,5 +511,12 @@
 
     .c-hero__body {
         padding: 16px;
+    }
+
+    .c-back-to-top {
+        right: 14px;
+        bottom: 16px;
+        padding: 8px 12px;
+        font-size: 0.8rem;
     }
 }

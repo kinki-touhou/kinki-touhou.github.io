@@ -275,9 +275,6 @@ class SpellCardBackground {
         }
     }
 
-    /**
-     * モード切替 ('auto' | '0' | '1' | '2' | 'off')
-     */
     setMode(newMode) {
         if (!["auto", "0", "1", "2", "off"].includes(newMode)) return;
         this.mode = newMode;
@@ -321,13 +318,14 @@ class SpellCardBackground {
     }
 
     /**
-     * PC時は左サイドバー(272px)を除いた右メイン領域の中央に魔法陣を配置
+     * サイドバーがあるPC画面では右メイン領域の中央に、404など単独ページでは画面中央に配置
      */
     getOrigin() {
-        const sidebarOffset = this.width > 960 ? 272 : 0;
+        const hasSidebar = Boolean(document.getElementById("sidebar"));
+        const sidebarOffset = hasSidebar && this.width > 960 ? 272 : 0;
         return {
             x: sidebarOffset + (this.width - sidebarOffset) * 0.5,
-            y: this.height * 0.42
+            y: this.height * 0.44
         };
     }
 
@@ -335,7 +333,6 @@ class SpellCardBackground {
         if (this.bullets.length >= this.maxBullets) return;
         const { x: ox, y: oy } = this.getOrigin();
 
-        // パターン0: 二重逆回転・紅白＆竹色スパイラル
         if (this.patternIndex === 0 && this.frame % 14 === 0) {
             const ways = 6;
             const speed = 1.15;
@@ -365,9 +362,7 @@ class SpellCardBackground {
                     })
                 );
             }
-        }
-        // パターン1: 五芒星・星弾リング展開
-        else if (this.patternIndex === 1 && this.frame % 38 === 0) {
+        } else if (this.patternIndex === 1 && this.frame % 38 === 0) {
             const ways = 12;
             const speed = 1.05;
             const offset = this.frame * 0.02;
@@ -386,9 +381,7 @@ class SpellCardBackground {
                     })
                 );
             }
-        }
-        // パターン2: 霊札（御札弾）・波打ち放射
-        else if (this.patternIndex === 2 && this.frame % 26 === 0) {
+        } else if (this.patternIndex === 2 && this.frame % 26 === 0) {
             const ways = 10;
             const speed = 1.25;
             const wave = Math.sin(this.frame * 0.05) * 0.6;

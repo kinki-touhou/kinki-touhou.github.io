@@ -19,6 +19,16 @@
 
     <link rel="icon" href="./favicon.ico?v=2">
     <link rel="apple-touch-icon" href="./favicon.ico">
+
+    <!-- SNS共有用メタタグ（OGP統一設定） -->
+    <meta property="og:title" content="Output | 東方永萃地 - 作品ギャラリー">
+    <meta property="og:description" content="東方永萃地のメンバーが制作した会誌・イラスト・アレンジ音楽・小説（SS）の作品ギャラリーです。">
+    <meta property="og:url" content="https://kinki-touhou.github.io/output.html">
+    <meta property="og:image" content="https://kinki-touhou.github.io/img/eisuichi_header.jpeg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="東方永萃地">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="description" content="近畿大学東方サークル「東方永萃地」の会誌・イラスト・音楽・小説などの作品一覧ページです。">
 </head>
 
 <body>
@@ -72,14 +82,18 @@
                     </ul>
                 </nav>
 
-                <!-- 紅楼夢カウントダウンウィジェット -->
+                <!-- 紅楼夢・代表交代カウントダウンウィジェット -->
                 <div class="l-sidebar__widget">
-                    <p class="l-sidebar__widget-title">次回イベント</p>
+                    <p class="l-sidebar__widget-title">次回 紅楼夢・代表交代まで</p>
                     <p class="c-countdown-mini__event" id="event-name">東方紅楼夢 まで</p>
                     <div class="c-countdown-mini__digits" id="timer">
                         <span id="days">--</span>日 <span id="hours">--</span>時間
                     </div>
                     <p class="c-countdown-mini__date" id="event-date">日程読み込み中...</p>
+                    <p class="c-countdown-mini__note">※紅楼夢の翌日にサークル代表が交代します</p>
+                    <a class="c-countdown-mini__link" href="https://koromu-toho.com" target="_blank" rel="noopener noreferrer">
+                        東方紅楼夢 公式サイト ↗
+                    </a>
                 </div>
 
                 <!-- 背景スペルカード切替スイッチ -->
@@ -159,6 +173,11 @@
             </footer>
         </div>
     </div>
+
+    <!-- ページトップへ戻るボタン -->
+    <button type="button" class="c-back-to-top" id="back-to-top" aria-label="ページ最上部へ戻る">
+        ▲ 上へ
+    </button>
 
     <!-- 画像拡大モーダル（前後送り対応ライトボックス） -->
     <div id="image-modal" class="p-modal" role="dialog" aria-modal="true" aria-label="画像拡大表示">
