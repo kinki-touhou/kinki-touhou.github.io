@@ -59,163 +59,202 @@ class SidebarDrawer {
     }
 }
 
+/**
+ * 3. スクロール連動フェードインクラス (IntersectionObserver)
+ */
+class ScrollReveal {
+    constructor(selector = ".js-reveal") {
+        this.elements = document.querySelectorAll(selector);
+    }
 
-// ▼▼▼ 3. 桜のアニメーション ▼▼▼
-function createPetal() {
-    const petal = document.createElement('div');
-    petal.classList.add('petal');
-    petal.style.left = Math.random() * 100 + 'vw';
-    petal.style.animationDuration = Math.random() * 5 + 5 + 's';
-    const size = Math.random() * 10 + 10;
-    petal.style.width = size + 'px';
-    petal.style.height = size + 'px';
-    
-    document.body.appendChild(petal);
-    
-    setTimeout(() => {
-        petal.remove();
-    }, 10000);
+    init() {
+        if (!this.elements.length || !("IntersectionObserver" in window)) return;
+
+        document.documentElement.classList.add("js-reveal-ready");
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-shown");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+        );
+
+        this.elements.forEach((el) => observer.observe(el));
+    }
 }
-// 桜を開始
-setInterval(createPetal, 300);
 
+/**
+ * 4. ページトップへ戻るボタン制御クラス
+ */
+class ScrollToTop {
+    constructor(buttonId = "back-to-top", thresholdPx = 280) {
+        this.button = document.getElementById(buttonId);
+        this.thresholdPx = thresholdPx;
+    }
 
+    init() {
+        if (!this.button) return;
 
+        const updateVisibility = () => {
+            const shouldShow = window.scrollY > this.thresholdPx;
+            this.button.classList.toggle("is-visible", shouldShow);
+        };
 
-// ▼▼▼ 4. カウントダウンタイマー（1秒ごとに更新） ▼▼▼
-
-function countDownKouroumu() {
-    // 1. 要素の取得
-    const timerElement = document.getElementById("timer");
-    // ★ここを追加：日付を表示する場所をIDで確実に取得
-    const dateTextElement = document.getElementById("event-date"); 
-    
-    if (!timerElement) return;
-
-    // 2. JSON取得
-    fetch('./json/kouroumu-date.json')
-        .then(res => {
-            if (!res.ok) throw new Error('JSON not found');
-            return res.json();
-        })
-        .then(data => {
-            startTimer(data);
-        })
-        .catch(err => {
-            console.error(err);
-            // エラー時はメッセージを出す
-            if(dateTextElement) dateTextElement.innerText = "（日程情報なし）";
+        window.addEventListener("scroll", updateVisibility, { passive: true });
+        this.button.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
         });
 
+        updateVisibility();
+    }
+}
 
-    // 3. 計算ロジック
-    function startTimer(dateList) {
-        
-        function updateTimer() {
-            const now = new Date().getTime();
-            let targetDate = null;
+/**
+ * 5. 外部テキスト自動読み込みクラス (.text-loader)
+ */
+class TextLoader {
+    constructor(selector = ".text-loader") {
+        this.targets = document.querySelectorAll(selector);
+    }
 
-            // リストから未来の日付を探す
-            for (let i = 0; i < dateList.length; i++) {
-                const eventTime = new Date(dateList[i].date).getTime();
-                
+    loadAll() {
+        this.targets.forEach((element) => {
+            const filePath = element.getAttribute("data-src");
+            if (!filePath) return;
+
+            fetch(filePath)
+                .then((response) => {
+                    if (!response.ok) throw new Error(`テキスト読み込みエラー: ${filePath}`);
+                    return response.text();
+                })
+                .then((text) => {
+                    element.innerText = text.trim();
+                })
+                .catch((error) => {
+                    element.innerText = "テキストの読み込みに失敗しました。";
+                    console.error(error);
+                });
+        });
+    }
+}
+
+/**
+ * 6. 東方紅楼夢・代表交代 カウントダウンタイマークラス（サイドバー常駐）
+ */
+class CountdownTimer {
+    constructor(options = {}) {
+        this.eventEl = document.getElementById(options.eventId || "event-name");
+        this.timerEl = document.getElementById(options.timerId || "timer");
+        this.dateEl = document.getElementById(options.dateId || "event-date");
+        this.daysEl = document.getElementById(options.daysId || "days");
+        this.hoursEl = document.getElementById(options.hoursId || "hours");
+        this.jsonPath = options.jsonPath || "./json/kouroumu-date.json";
+    }
+
+    init() {
+        if (!this.timerEl) return;
+
+        fetch(this.jsonPath)
+            .then((res) => {
+                if (!res.ok) throw new Error("日程JSONが見つかりません");
+                return res.json();
+            })
+            .then((dateList) => this.startLoop(dateList))
+            .catch((err) => {
+                console.error(err);
+                if (this.dateEl) this.dateEl.innerText = "（日程情報なし）";
+            });
+    }
+
+    startLoop(dateList) {
+        const update = () => {
+            const now = Date.now();
+            let targetItem = null;
+            let targetTime = null;
+
+            for (const item of dateList) {
+                const eventTime = new Date(item.date).getTime();
                 if (eventTime > now) {
-                    targetDate = eventTime;
-
-                    // ▼▼▼ ここで日付を更新します！ ▼▼▼
-                    if (dateTextElement) {
-                        // JSONの日付文字列を「日付データ」に変換
-                        const d = new Date(dateList[i].date);
-                        
-                        // 年・月・日を取り出す（月は0から始まるので+1する）
-                        const year = d.getFullYear();
-                        const month = d.getMonth() + 1;
-                        const date = d.getDate();
-
-                        // 画面の文字を書き換える
-                        // 例：「（2026年10月11日 開催予定）」
-                        dateTextElement.innerText = `（${year}年${month}月${date}日 開催予定）`;
-                    }
-                    // ▲▲▲ 更新完了 ▲▲▲
-
-                    break; // 見つかったのでループ終了
+                    targetItem = item;
+                    targetTime = eventTime;
+                    break;
                 }
             }
 
-            // 予定がない場合
-            if (!targetDate) {
-                timerElement.innerText = "次回の日程は調整中です";
-                if (dateTextElement) dateTextElement.innerText = "（日程未定）";
+            if (!targetTime || !targetItem) {
+                if (this.eventEl) this.eventEl.innerText = "次回 東方紅楼夢";
+                this.timerEl.innerText = "日程調整中";
+                if (this.dateEl) this.dateEl.innerText = "（日程未定）";
                 return;
             }
 
-            // カウントダウン計算
-            const gap = targetDate - now;
-            const second = 1000;
-            const minute = second * 60;
-            const hour = minute * 60;
-            const day = hour * 24;
-
-            const textDay = Math.floor(gap / day);
-            const textHour = Math.floor((gap % day) / hour);
-
-            if (gap > 0) {
-                const elDays = document.getElementById("days");
-                const elHours = document.getElementById("hours");
-                if(elDays) elDays.innerText = textDay;
-                if(elHours) elHours.innerText = textHour;
-            } else {
-                timerElement.innerText = "開催当日！";
-                if(dateTextElement) dateTextElement.innerText = "（本日開催！）";
+            if (this.eventEl) {
+                this.eventEl.innerText = `${targetItem.event} まで`;
             }
-        }
 
-        updateTimer();
-        setInterval(updateTimer, 1000);
+            if (this.dateEl) {
+                const d = new Date(targetItem.date);
+                this.dateEl.innerText = `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 開催予定`;
+            }
+
+            const gap = targetTime - now;
+            if (gap <= 0) {
+                this.timerEl.innerText = "本日開催！";
+                return;
+            }
+
+            const dayMs = 1000 * 60 * 60 * 24;
+            const hourMs = 1000 * 60 * 60;
+            const days = Math.floor(gap / dayMs);
+            const hours = Math.floor((gap % dayMs) / hourMs);
+
+            if (this.daysEl) this.daysEl.innerText = String(days);
+            if (this.hoursEl) this.hoursEl.innerText = String(hours);
+        };
+
+        update();
+        window.setInterval(update, 60000);
     }
 }
-// ▼▼▼ 5. テキスト自動読み込み機能 (fetch) ▼▼▼
-function loadTexts() {
-    const targets = document.querySelectorAll('.text-loader');
-    targets.forEach(element => {
-        const filePath = element.getAttribute('data-src');
-        if (!filePath) return;
 
-        fetch(filePath)
-            .then(response => {
-                if (!response.ok) throw new Error('File not found: ' + filePath);
-                return response.text();
-            })
-            .then(data => {
-                element.innerText = data;
-            })
-            .catch(error => {
-                element.innerText = "読み込み失敗";
-                console.error('Error:', error);
-            });
-    });
-}
+/**
+ * 7. シネマティック Swiper スライドショー制御クラス
+ */
+class SliderController {
+    constructor(selector = ".swiper-container") {
+        this.selector = selector;
+        this.element = document.querySelector(selector);
+        this.instance = null;
+    }
 
+    init() {
+        if (!this.element || typeof Swiper === "undefined") return;
 
-// ▼▼▼ 6. スライドショー (Swiper) ▼▼▼
-// ページ内にスライドショーがある場合のみ実行
-if (document.querySelector('.swiper-container')) {
-    let swiper = new Swiper('.swiper-container', {
-        loop: true,
-        slidesPerView: 1,
-        spaceBetween: 30,
-        centeredSlides: true,
-        speed: 600,
-        autoplay: {
-            delay: 3000,
-            disableOnInteraction: false,
-        },
-        
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
-    });
+        this.instance = new Swiper(this.selector, {
+            loop: true,
+            slidesPerView: "auto",
+            centeredSlides: true,
+            spaceBetween: 20,
+            speed: 650,
+            autoplay: {
+                delay: 3800,
+                disableOnInteraction: false
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            }
+        });
+    }
 }
 
 /**
