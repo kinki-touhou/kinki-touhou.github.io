@@ -1,32 +1,30 @@
 <!DOCTYPE html>
- <!--htmlで書いてるよ〜-->
 <html lang="ja">
- <!--日本語だよ-->
 
 <head>
-    <title>東方永萃地</title>
-    <meta charset="UTF-8"> <!--unicodeだよ標準規格-->
-    <link rel="preload" as="image" href="./img/japanese-paper.jpg"><!--背景画像の先読み込み-->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet"> <!--フォント導入-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--スマホ対応-->
-    <link rel="stylesheet" href="./css/style.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/footer.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/cherry_blossom.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/loading.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/font.css"> <!--css導入--> 
-    <link rel="stylesheet" href="./css/countdown.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/nenkan-yotei.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/kouryuu.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/katsudo-fukei.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/slide.css"> <!--css導入-->
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    <link rel="icon" href="https://kinki-touhou.github.io/favicon.ico?v=2">
-    <link rel="apple-touch-icon" href="https://kinki-touhou.github.io/favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>東方永萃地 - 近畿大学非公認東方サークル</title>
+
+    <link rel="preload" as="image" href="./img/japanese-paper.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/effects.css">
+
+    <link rel="icon" href="./favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="./favicon.ico">
+
     <!-- SNS共有用メタタグ -->
     <meta property="og:title" content="東方永萃地 - 近畿大学非公認東方サークル">
     <meta property="og:description" content="近畿大学で活動する東方Projectサークル「東方永萃地」の公式サイトです。">
-    <meta property="og:url" content="https://kinki-touhou.github.io/output.html">
+    <meta property="og:url" content="https://kinki-touhou.github.io/index.html">
     <meta property="og:image" content="https://pbs.twimg.com/profile_banners/4581425365/1659368171/1500x500">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="東方永萃地">
@@ -34,8 +32,7 @@
 
     <meta name="description" content="近畿大学で活動する東方Projectサークル「東方永萃地（とうほうえいすいち）」の公式サイトです。活動内容、会誌、イラスト、年間予定などを掲載しています。">
     <meta name="keywords" content="東方永萃地,近大,近畿大学,東方Project,サークル,東方,大学東方">
-    <!-- Google Site Verification -->
-    <meta name="google-site-verification" content="WINtsj4_tw7kCCSM0TU3SQ7Wz2fZP_8QRzcCZDmI9wY" />
+    <meta name="google-site-verification" content="WINtsj4_tw7kCCSM0TU3SQ7Wz2fZP_8QRzcCZDmI9wY">
 </head>
 
 <body>
@@ -44,246 +41,339 @@
         <p>少女祈祷中...</p>
     </div>
 
-    <div class="logo">
-        <!--えーすいちロゴ-->
-        <a href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg">
-            <!--Twitterリンク挿入-->
-            <img src="./img/eisuichi_header.jpeg">
-        </a>
-    </div>
-    <h1 class="welcome-font">よおこそ いらっしゃいませ!</h1> <!--zun-->
-    <h4>東方永萃地はきっと近畿大学の東方サークルです。</h4> <!--ちがうかも()-->
+    <div class="l-shell">
+        <!-- 左固定サイドバー（上海アリス本家オマージュ） -->
+        <aside class="l-sidebar" id="sidebar" aria-label="サイドバーナビゲーション">
+            <div class="l-sidebar__inner">
 
-
-    <hr>
-    <ul class="flexbox1">
-        <li>
-            <a href="index.html" class="current">Home</a>
-        </li>
-
-        <li>
-            <a href="about.html">About Us</a>
-        </li>
-
-        <li>
-            <a href="output.html">Output</a>
-        </li>
-
-        <li>
-            <a href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg" >Twitter(X)</a>
-        </li>
-    </ul>
-    <!--適当すぎるクラス名-->
-    <div class="katsudo-fukei">
-        <h2>・活動風景</h2>
-        <!--Twitterから適当に引っ張ってきて新鮮さを保とう！-->
-        <img src="https://pbs.twimg.com/media/GmzhFogb0AAqQB4?format=jpg&name=medium" width=50%> <!--画像のデカさ個々で調整可能-->
-        <p>美味しく頂いています。</p> <!--zun-->
-        <blockquote class="twitter-tweet">
-            <p lang="ja" dir="ltr">
-                初めての方は初めまして！<br>初めてじゃない方はこれからもよろしく！<br><br>先週の紅楼夢を以て永萃地の代表になりました　うらにわ（<a href="https://twitter.com/uraniwa_return?ref_src=twsrc%5Etfw">@uraniwa_return</a>）です！<br><br>清く楽しくやっていきますので、どうぞ永萃地、私、メンバー全員共々よろしくお願いします！！！
-            </p>&mdash; 東方永萃地 近畿大学東方サークル (@kinki_touhou) <a href="https://twitter.com/kinki_touhou/status/1978970840738791488?ref_src=twsrc%5Etfw">
-                October 16,
-                2025
-            </a>
-        </blockquote>
-        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-    </div>
-
-   <!--<div class="countdown-container">
-    <h3>次の「東方紅楼夢」まで</h3>
-    <div id="timer">
-        <span id="days">00</span>日
-        <span id="hours">00</span>時間
-    </div>
-    
-    <p id="event-date">（日程読み込み中...）</p>
-    </div>-->
-
-
-    <div class="slider-section">
-        <h2>・This is ...</h2>
-
-        <div class="swiper-container">
-            <div class="swiper-wrapper">
-
-                <div class="swiper-slide">
-                     <div class="slide-card-container">
-                        <div class="slide-card">
-                            <div class="slide-card-image">
-                                <img src="https://pbs.twimg.com/media/GmzhFogb0AAqQB4?format=jpg&name=medium">
-                            </div>
-
-                            <div class="slide-card-text">
-                            <h3>This is EISUICHI fashion</h3>
-                            <p>2025年 きのこの山</p> </div>
-
-                            <div class="badge">New!</div>
-                        </div>
+                <a class="l-brand" href="index.html">
+                    <div class="l-brand__emblem">
+                        <img src="./favicon.ico" alt="東方永萃地 紋章">
                     </div>
-                </div>
-                <div class="swiper-slide">
-                     <div class="slide-card-container">
-                        <div class="slide-card">
-                            <div class="slide-card-image">
-                                <img src="https://pbs.twimg.com/media/G0FJKrKaYAA6qSF?format=jpg&name=large">
-                            </div>
-
-                            <div class="slide-card-text">
-                            <h3>This is EISUICHI food</h3>
-                            <p>このあとスタッフが美味しく頂きました</p> </div>
-
-                            <div class="badge">New!</div>
-                        </div>
+                    <div class="l-brand__text">
+                        <p class="l-brand__title">東方永萃地</p>
+                        <p class="l-brand__sub">近畿大学東方サークル</p>
                     </div>
-                </div>
-                <div class="swiper-slide">
-                     <div class="slide-card-container">
-                        <div class="slide-card">
-                            <div class="slide-card-image">
-                                <img src="https://pbs.twimg.com/media/GoPTBcIbYAApJOo?format=jpg&name=large">
-                            </div>
+                </a>
 
-                            <div class="slide-card-text">
-                            <h3>This is EISUICHI Card</h3>
-                            <p>れっつ、しそうろく</p> </div>
+                <nav aria-label="メインナビゲーション">
+                    <p class="l-nav__label">Menu</p>
+                    <ul class="l-nav__list">
+                        <li>
+                            <a class="l-nav__link is-current" href="index.html">
+                                <span>Home</span>
+                                <span class="l-nav__link-sub">表玄関</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="l-nav__link" href="about.html">
+                                <span>About Us</span>
+                                <span class="l-nav__link-sub">永萃地とは</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="l-nav__link" href="output.html">
+                                <span>Output</span>
+                                <span class="l-nav__link-sub">作品一覧</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="l-nav__link" href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg" target="_blank" rel="noopener noreferrer">
+                                <span>Twitter (X)</span>
+                                <span class="l-nav__link-sub">公式 ↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
 
-                            <div class="badge">New!</div>
-                        </div>
+                <!-- 紅楼夢カウントダウンウィジェット -->
+                <div class="l-sidebar__widget">
+                    <p class="l-sidebar__widget-title">次回イベント</p>
+                    <p class="c-countdown-mini__event" id="event-name">東方紅楼夢 まで</p>
+                    <div class="c-countdown-mini__digits" id="timer">
+                        <span id="days">--</span>日 <span id="hours">--</span>時間
                     </div>
+                    <p class="c-countdown-mini__date" id="event-date">日程読み込み中...</p>
                 </div>
-                <div class="swiper-slide">
-                     <div class="slide-card-container">
-                        <div class="slide-card">
-                            <div class="slide-card-image">
-                                <img src="./2025_eisuichi/2025_eisuichi_13.webp" size = "40%">
-                            </div>
 
-                            <div class="slide-card-text">
-                            <h3>This is EISUICHI travel</h3>
-                            <p>突発的に週末お出かけすることがあります</p> </div>
-
-                            <div class="badge">New!</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                     <div class="slide-card-container">
-                        <div class="slide-card">
-                            <div class="slide-card-image">
-                                <img src="./2025_eisuichi/2025_eisuichi_11.webp">
-                            </div>
-
-                            <div class="card-text">
-                            <h3>This is EISUICHI market</h3>
-                            <p>2025年秋に京都合同に向かった時の様子です</p> </div>
-
-                            <div class="badge">New!</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                     <div class="slide-card-container">
-                        <div class="slide-card">
-                            <div class="slide-card-image">
-                                <img src="./2025_eisuichi/2025_eisuichi_17.webp">
-                            </div>
-
-                            <div class="slide-card-text">
-                            <h3>This is EISUICHI Reidai Fes</h3>
-                            <p>2025年秋に例大祭に出店しました！</p> </div>
-
-                            <div class="badge">New!</div>
-                        </div>
+                <!-- 背景スペルカード切替スイッチ -->
+                <div class="l-sidebar__widget">
+                    <p class="l-sidebar__widget-title">背景弾幕</p>
+                    <div class="c-spell-switch" role="group" aria-label="背景スペルカード切替">
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="auto">自動</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="0">螺旋</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="1">星弾</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="2">御札</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="off">OFF</button>
                     </div>
                 </div>
 
+                <div class="l-sidebar__foot">
+                    &copy; 2026 東方永萃地
+                </div>
+            </div>
+        </aside>
+        <div class="l-sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <div class="l-main-area">
+            <!-- スマホ用上部ナビバー -->
+            <div class="l-mobile-bar">
+                <a class="l-mobile-bar__brand" href="index.html">
+                    <img src="./favicon.ico" alt="東方永萃地">
+                    <span>東方永萃地</span>
+                </a>
+                <button type="button" class="l-mobile-bar__toggle" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="false">
+                    ☰ 献立
+                </button>
             </div>
 
-            <div class="swiper-pagination"></div>
+            <main class="l-container">
 
-            <div class="swiper-button-prev" style="color:red;"></div>
-            <div class="swiper-button-next" style="color:red;"></div>
+                <!-- ワイドヒーローバナー -->
+                <header class="c-hero js-reveal">
+                    <div class="c-hero__banner">
+                        <a href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg" target="_blank" rel="noopener noreferrer">
+                            <img src="./img/eisuichi_header.jpeg" alt="東方永萃地 ヘッダーバナー">
+                        </a>
+                    </div>
+                    <div class="c-hero__body">
+                        <div>
+                            <h1 class="c-hero__title">よおこそ いらっしゃいませ!</h1>
+                            <p class="c-hero__subtitle">東方永萃地はきっと近畿大学の東方サークルです。</p>
+                        </div>
+                        <span class="c-hero__stamp">二〇二六年度版</span>
+                    </div>
+                </header>
+
+                <!-- 1. 活動風景 & 2026年度新体制 -->
+                <section class="c-section js-reveal">
+                    <h2 class="c-heading">
+                        <span>活動風景・新体制</span>
+                        <span class="c-heading__en">Activity &amp; Updates</span>
+                    </h2>
+
+                    <div class="p-highlight">
+                        <div class="p-highlight__photo-card">
+                            <img src="https://pbs.twimg.com/media/GmzhFogb0AAqQB4?format=jpg&name=medium" alt="活動風景">
+                            <p class="p-highlight__caption">美味しく頂いています。</p>
+                        </div>
+
+                        <div class="p-highlight__notice">
+                            <h3 class="p-highlight__notice-title">2026年度 体制・代表挨拶</h3>
+                            <p>紅楼夢を経て新体制で活動中です！最新の活動報告や新代表からのご挨拶は公式X（Twitter）にて発信しています。</p>
+                            <!-- ▼ 新代表の挨拶ポストURLが決まり次第、下記の埋め込みを該当ポストURLへ差し替えてください ▼ -->
+                            <div class="p-highlight__embed">
+                                <a class="twitter-timeline" data-height="360" data-theme="light" href="https://twitter.com/kinki_touhou?ref_src=twsrc%5Etfw">
+                                    Tweets by @kinki_touhou
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. This is ... シネマティックスライドショー -->
+                <section class="c-section js-reveal">
+                    <h2 class="c-heading">
+                        <span>This is EISUICHI</span>
+                        <span class="c-heading__en">Gallery Pickup</span>
+                    </h2>
+
+                    <div class="p-slider">
+                        <div class="swiper-container">
+                            <div class="swiper-wrapper">
+
+                                <div class="swiper-slide">
+                                    <article class="c-card">
+                                        <div class="c-card__media">
+                                            <img src="https://pbs.twimg.com/media/GmzhFogb0AAqQB4?format=jpg&name=medium" alt="This is EISUICHI fashion">
+                                        </div>
+                                        <div class="c-card__body">
+                                            <h3 class="c-card__title">This is EISUICHI fashion</h3>
+                                            <p class="c-card__text">2025年 きのこの山</p>
+                                        </div>
+                                        <span class="c-badge">New!</span>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="c-card">
+                                        <div class="c-card__media">
+                                            <img src="https://pbs.twimg.com/media/G0FJKrKaYAA6qSF?format=jpg&name=large" alt="This is EISUICHI food">
+                                        </div>
+                                        <div class="c-card__body">
+                                            <h3 class="c-card__title">This is EISUICHI food</h3>
+                                            <p class="c-card__text">このあとスタッフが美味しく頂きました</p>
+                                        </div>
+                                        <span class="c-badge">New!</span>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="c-card">
+                                        <div class="c-card__media">
+                                            <img src="https://pbs.twimg.com/media/GoPTBcIbYAApJOo?format=jpg&name=large" alt="This is EISUICHI Card">
+                                        </div>
+                                        <div class="c-card__body">
+                                            <h3 class="c-card__title">This is EISUICHI Card</h3>
+                                            <p class="c-card__text">れっつ、しそうろく</p>
+                                        </div>
+                                        <span class="c-badge">New!</span>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="c-card">
+                                        <div class="c-card__media">
+                                            <img src="./2025_eisuichi/2025_eisuichi_13.webp" alt="This is EISUICHI travel">
+                                        </div>
+                                        <div class="c-card__body">
+                                            <h3 class="c-card__title">This is EISUICHI travel</h3>
+                                            <p class="c-card__text">突発的に週末お出かけすることがあります</p>
+                                        </div>
+                                        <span class="c-badge">New!</span>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="c-card">
+                                        <div class="c-card__media">
+                                            <img src="./2025_eisuichi/2025_eisuichi_11.webp" alt="This is EISUICHI market">
+                                        </div>
+                                        <div class="c-card__body">
+                                            <h3 class="c-card__title">This is EISUICHI market</h3>
+                                            <p class="c-card__text">2025年秋に京都合同に向かった時の様子です</p>
+                                        </div>
+                                        <span class="c-badge">New!</span>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="c-card">
+                                        <div class="c-card__media">
+                                            <img src="./2025_eisuichi/2025_eisuichi_17.webp" alt="This is EISUICHI Reidai Fes">
+                                        </div>
+                                        <div class="c-card__body">
+                                            <h3 class="c-card__title">This is EISUICHI Reidai Fes</h3>
+                                            <p class="c-card__text">2025年秋に例大祭に出店しました！</p>
+                                        </div>
+                                        <span class="c-badge">New!</span>
+                                    </article>
+                                </div>
+
+                            </div>
+                            <div class="swiper-pagination"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. 四季の和風タイムライン（年間予定） -->
+                <section class="c-section js-reveal">
+                    <h2 class="c-heading">
+                        <span>年間予定</span>
+                        <span class="c-heading__en">Annual Schedule</span>
+                    </h2>
+
+                    <div class="p-timeline">
+                        <article class="p-timeline__item">
+                            <span class="p-timeline__seal p-timeline__seal--spring">春</span>
+                            <div class="p-timeline__media">
+                                <img src="./2025_eisuichi/2025_eisuichi_8.webp" alt="新入生歓迎 桜を見る会">
+                            </div>
+                            <div>
+                                <span class="p-timeline__season-label">毎年 春</span>
+                                <h3 class="p-timeline__title">新入生歓迎 桜を見る会</h3>
+                                <p>新入生との顔合わせや交流を楽しむ春の恒例行事です。春季例大祭での頒布活動も行います。</p>
+                            </div>
+                        </article>
+
+                        <article class="p-timeline__item">
+                            <span class="p-timeline__seal p-timeline__seal--summer">夏</span>
+                            <div class="p-timeline__media">
+                                <img src="./2025_eisuichi/2025_eisuichi_15.webp" alt="夏のサークル旅行">
+                            </div>
+                            <div>
+                                <span class="p-timeline__season-label">夏季休暇</span>
+                                <h3 class="p-timeline__title">夏のサークル旅行</h3>
+                                <p>夏休みにはメンバーで集まって遠征・旅行を満喫します。</p>
+                            </div>
+                        </article>
+
+                        <article class="p-timeline__item">
+                            <span class="p-timeline__seal p-timeline__seal--autumn">秋</span>
+                            <div class="p-timeline__media">
+                                <img src="./2025_eisuichi/2025_eisuichi_10.webp" alt="春秋例大祭・紅楼夢での同人誌頒布">
+                            </div>
+                            <div>
+                                <span class="p-timeline__season-label">春秋例大祭・東方紅楼夢</span>
+                                <h3 class="p-timeline__title">即売会にて同人誌を頒布</h3>
+                                <p>会誌や創作物を頒布します。サークル代表は紅楼夢翌日から交代しています。</p>
+                            </div>
+                        </article>
+
+                        <article class="p-timeline__item">
+                            <span class="p-timeline__seal p-timeline__seal--winter">冬</span>
+                            <div class="p-timeline__media">
+                                <img src="./2025_eisuichi/2025_eisuichi_14.webp" alt="冬のサークル旅行">
+                            </div>
+                            <div>
+                                <span class="p-timeline__season-label">冬季休暇</span>
+                                <h3 class="p-timeline__title">冬のサークル旅行</h3>
+                                <p>冬休みにもサークル旅行を開催し、新体制の親睦を深めます。</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 4. 交流（現行内容を維持） -->
+                <section class="c-section js-reveal">
+                    <h2 class="c-heading">
+                        <span>交流</span>
+                        <span class="c-heading__en">Exchange</span>
+                    </h2>
+
+                    <div class="p-exchange__grid">
+                        <div class="p-exchange__card">
+                            <p>・東方我楽多叢誌さまに2025年度新メンバー募集の掲示をしていただきました！</p>
+                            <a class="p-exchange__link" href="https://touhougarakuta.com/news/daigaku_2025_01/" target="_blank" rel="noopener noreferrer">
+                                2025年度新メンバー募集＠東方我楽多叢誌さま &raquo;
+                            </a>
+                        </div>
+
+                        <div class="p-exchange__card">
+                            <p>・龍谷大学の東龍門へお邪魔させていただきました～＠2024</p>
+                            <div class="p-exchange__photo">
+                                <img src="./2025_eisuichi/2025_eisuichi_12.webp" alt="龍谷大学 東龍門 訪問の様子">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer class="l-footer">
+                <ul class="l-footer__links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="output.html">Output</a></li>
+                    <li><a href="https://x.com/kinki_touhou" target="_blank" rel="noopener noreferrer">Twitter(X)</a></li>
+                </ul>
+                <p class="l-footer__copyright">&copy; 2026 東方永萃地 (近畿大学東方サークル)</p>
+            </footer>
         </div>
     </div>
 
-    <div class="nenkan-yotei">
-        <h2>・年間予定</h2> <!--理想でもいーよ-->
-        <div class="nenkan-yotei-container">
-            <div class="card">
-                <div class="card-image">
-                    <img src="./2025_eisuichi/2025_eisuichi_8.webp" width="40%">
-                </div>
-                <div class="card-text">
-                    <h3>新入生歓迎 桜を見る会</h3>
-                    <p>毎年 春</p> </div>
-            </div>
-              
-            <div class="card">
-                <div class="card-image">
-                    <img src="./2025_eisuichi/2025_eisuichi_15.webp" width="40%">
-                    <img src="./2025_eisuichi/2025_eisuichi_14.webp" width="40%">
-                </div>
-
-                <div class="card-text">
-                    <h3>夏と冬にサークル旅行</h3>
-                </div>
-            </div>
-            
-            <div class="card">
-                <div class="card-image">
-                    <img src="./2025_eisuichi/2025_eisuichi_10.webp" width="40%">
-                </div>
-
-                <div class="card-text">
-                    <h3>春秋例大祭・紅楼夢にて同人誌を頒布</h3>
-                    <p>サークル代表は紅楼夢翌日から交代してます</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="kouryuu">
-        <!--画像貼りたい、ていうか下に空白のスペースもっと欲しい-->
-        <h2>・交流</h2>
-        <p>・東方我楽多叢誌さまに2025年度新メンバー募集の掲示をしていただきました！</p>
-        <a href="https://touhougarakuta.com/news/daigaku_2025_01/">
-            <p>2025年度新メンバー募集＠東方我楽多叢誌さま</p>
-        </a>
-        <br>
-        <p>・龍谷大学の東龍門へお邪魔させていただきました～＠2024</p>
-        <img src="./2025_eisuichi/2025_eisuichi_12.webp">
-        
-    </div>
-
-    <script src="./js/main.js"> </script>
-
-    <footer>
-        <div class="footer-container">
-            
-            <ul class="footer-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="output.html">Output</a></li>
-                <li><a href="https://x.com/kinki_touhou" target="_blank">Twitter(X)</a></li>
-            </ul>
-
-            <p class="copyright">
-                &copy; 2025 東方永萃地 (近畿大学東方サークル)
-            </p>
-        </div>
-    </footer>
-
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="./js/particle.js"></script>
+    <script src="./js/main.js"></script>
     <script>
-        // ブラウザの「セッションストレージ（一時的な記憶）」をチェック
-        if (!sessionStorage.getItem('visited')) {
-            // 1. bodyに「first-visit」クラスをつけて、アニメーションを発動させる
-            document.body.classList.add('first-visit');
-            // 2. 「もう来ました」というハンコ（visited）を押しておく
-            sessionStorage.setItem('visited', 'true');
+        if (!sessionStorage.getItem("visited")) {
+            document.body.classList.add("first-visit");
+            sessionStorage.setItem("visited", "true");
         }
-        
     </script>
-    </body>
+</body>
+
 </html>

@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<!--htmlで書いてるよ〜-->
 <html lang="ja">
-<!--日本語だよ-->
 
 <head>
-    <title>東方永萃地</title>
-    <meta charset="UTF-8"> <!--unicodeだよ標準規格-->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--スマホ対応-->
-    <link rel="preload" as="image" href="./img/japanese-paper.jpg"><!--背景画像の先読み込み-->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet"><!--フォント導入-->
-    <link rel="stylesheet" href="./css/output.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/style.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/footer.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/cherry_blossom.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/loading.css"> <!--css導入-->
-    <link rel="stylesheet" href="./css/font.css"> <!--css導入-->
-    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output | 東方永萃地</title>
+
+    <link rel="preload" as="image" href="./img/japanese-paper.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/effects.css">
+
     <link rel="icon" href="./favicon.ico?v=2">
     <link rel="apple-touch-icon" href="./favicon.ico">
 </head>
@@ -27,78 +27,150 @@
         <p>少女祈祷中...</p>
     </div>
 
+    <div class="l-shell">
+        <!-- 左固定サイドバー（上海アリス本家オマージュ） -->
+        <aside class="l-sidebar" id="sidebar" aria-label="サイドバーナビゲーション">
+            <div class="l-sidebar__inner">
 
-    <div class="logo">
-        <!--えーすいちロゴ-->
-        <a href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg">
-            <!--Twitterリンク挿入-->
-            <img src="./img/eisuichi_header.jpeg">
-        </a>
-    </div>
-    <h1 class="welcome-font">よおこそ いらっしゃいませ!</h1> <!--zun-->
-    <h4>東方永萃地はきっと近畿大学の東方サークルです。</h4> <!--ちがうかも()-->
+                <a class="l-brand" href="index.html">
+                    <div class="l-brand__emblem">
+                        <img src="./favicon.ico" alt="東方永萃地 紋章">
+                    </div>
+                    <div class="l-brand__text">
+                        <p class="l-brand__title">東方永萃地</p>
+                        <p class="l-brand__sub">近畿大学東方サークル</p>
+                    </div>
+                </a>
 
+                <nav aria-label="メインナビゲーション">
+                    <p class="l-nav__label">Menu</p>
+                    <ul class="l-nav__list">
+                        <li>
+                            <a class="l-nav__link" href="index.html">
+                                <span>Home</span>
+                                <span class="l-nav__link-sub">表玄関</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="l-nav__link" href="about.html">
+                                <span>About Us</span>
+                                <span class="l-nav__link-sub">永萃地とは</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="l-nav__link is-current" href="output.html">
+                                <span>Output</span>
+                                <span class="l-nav__link-sub">作品一覧</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="l-nav__link" href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg" target="_blank" rel="noopener noreferrer">
+                                <span>Twitter (X)</span>
+                                <span class="l-nav__link-sub">公式 ↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
 
-    <hr>
-    <ul class="flexbox1">
-        <li>
-            <a href="index.html">Home</a>
-        </li>
+                <!-- 紅楼夢カウントダウンウィジェット -->
+                <div class="l-sidebar__widget">
+                    <p class="l-sidebar__widget-title">次回イベント</p>
+                    <p class="c-countdown-mini__event" id="event-name">東方紅楼夢 まで</p>
+                    <div class="c-countdown-mini__digits" id="timer">
+                        <span id="days">--</span>日 <span id="hours">--</span>時間
+                    </div>
+                    <p class="c-countdown-mini__date" id="event-date">日程読み込み中...</p>
+                </div>
 
-        <li>
-            <a href="about.html">About Us</a>
-        </li>
+                <!-- 背景スペルカード切替スイッチ -->
+                <div class="l-sidebar__widget">
+                    <p class="l-sidebar__widget-title">背景弾幕</p>
+                    <div class="c-spell-switch" role="group" aria-label="背景スペルカード切替">
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="auto">自動</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="0">螺旋</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="1">星弾</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="2">御札</button>
+                        <button type="button" class="c-spell-switch__btn" data-spell-mode="off">OFF</button>
+                    </div>
+                </div>
 
-        <li>
-            <a href="output.html" class="current">Output</a>
-        </li>
+                <div class="l-sidebar__foot">
+                    &copy; 2026 東方永萃地
+                </div>
+            </div>
+        </aside>
+        <div class="l-sidebar-backdrop" id="sidebar-backdrop"></div>
 
-        <li>
-            <a href="https://x.com/kinki_touhou?s=21&t=CS9Oyks_KCsEeIwwuKftSg">Twitter(X)</a>
-        </li>
-    </ul>
+        <div class="l-main-area">
+            <!-- スマホ用上部ナビバー -->
+            <div class="l-mobile-bar">
+                <a class="l-mobile-bar__brand" href="index.html">
+                    <img src="./favicon.ico" alt="東方永萃地">
+                    <span>東方永萃地</span>
+                </a>
+                <button type="button" class="l-mobile-bar__toggle" id="sidebar-toggle" aria-controls="sidebar" aria-expanded="false">
+                    ☰ 献立
+                </button>
+            </div>
 
-    <div class="output">
-        <h2>・作品ギャラリー</h2>
-        <p>制作した作品たちです。カテゴリボタンで絞り込めます。</p>
-    </div>
+            <main class="l-container">
 
-    <div class="filter-buttons">
-        <button class="filter-btn active" data-filter="all">全て</button>
-        <button class="filter-btn" data-filter="book">会誌</button>
-        <button class="filter-btn" data-filter="illust">絵・イラスト</button>
-        <button class="filter-btn" data-filter="music">音楽・動画</button>
-        <button class="filter-btn" data-filter="novel">小説・SS</button>
-    </div>
+                <header class="c-page-header js-reveal">
+                    <div>
+                        <h1 class="c-page-header__title">作品ギャラリー</h1>
+                        <p class="c-page-header__desc">制作した会誌・イラスト・音楽・小説たちです。画像はクリックで拡大・前後送りできます。</p>
+                    </div>
+                    <span class="c-hero__stamp">Output</span>
+                </header>
 
-    <div class="gallery-container" id="gallery-list">
-    </div>
-    
-    <script src="./js/main.js"></script>
-    <script src="./js/category.js"></script>
+                <section class="c-section">
+                    <div class="p-filter" role="group" aria-label="作品カテゴリ絞り込み">
+                        <button type="button" class="c-btn filter-btn is-active" data-filter="all">
+                            全て <span class="c-btn__count">-</span>
+                        </button>
+                        <button type="button" class="c-btn filter-btn" data-filter="book">
+                            会誌 <span class="c-btn__count">-</span>
+                        </button>
+                        <button type="button" class="c-btn filter-btn" data-filter="illust">
+                            絵・イラスト <span class="c-btn__count">-</span>
+                        </button>
+                        <button type="button" class="c-btn filter-btn" data-filter="music">
+                            音楽・動画 <span class="c-btn__count">-</span>
+                        </button>
+                        <button type="button" class="c-btn filter-btn" data-filter="novel">
+                            小説・SS <span class="c-btn__count">-</span>
+                        </button>
+                    </div>
 
-    <footer>
-        <div class="footer-container">
+                    <!-- works.json から全24作品をそのまま自動生成 -->
+                    <div class="p-gallery" id="gallery-list"></div>
+                </section>
 
-            <ul class="footer-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="output.html">Output</a></li>
-                <li><a href="https://x.com/kinki_touhou" target="_blank">Twitter(X)</a></li>
-            </ul>
+            </main>
 
-            <p class="copyright">
-                &copy; 2025 東方永萃地 (近畿大学東方サークル)
-            </p>
+            <footer class="l-footer">
+                <ul class="l-footer__links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="output.html">Output</a></li>
+                    <li><a href="https://x.com/kinki_touhou" target="_blank" rel="noopener noreferrer">Twitter(X)</a></li>
+                </ul>
+                <p class="l-footer__copyright">&copy; 2026 東方永萃地 (近畿大学東方サークル)</p>
+            </footer>
         </div>
-    </footer>
-    
-    <div id="image-modal" class="modal">
-        <span class="close-btn">&times;</span>
-        <img class="modal-content" id="modal-img">
-        <div id="caption"></div>
     </div>
 
+    <!-- 画像拡大モーダル（前後送り対応ライトボックス） -->
+    <div id="image-modal" class="p-modal" role="dialog" aria-modal="true" aria-label="画像拡大表示">
+        <button type="button" class="p-modal__close" title="閉じる" aria-label="閉じる">&times;</button>
+        <button type="button" class="p-modal__nav p-modal__nav--prev" id="modal-prev" title="前の画像" aria-label="前の画像">&lsaquo;</button>
+        <img class="p-modal__content" id="modal-img" alt="拡大画像">
+        <button type="button" class="p-modal__nav p-modal__nav--next" id="modal-next" title="次の画像" aria-label="次の画像">&rsaquo;</button>
+        <div class="p-modal__caption" id="caption"></div>
+    </div>
+
+    <script src="./js/particle.js"></script>
+    <script src="./js/main.js"></script>
 </body>
 
 </html>
